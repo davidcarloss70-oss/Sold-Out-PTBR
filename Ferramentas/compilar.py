@@ -172,10 +172,29 @@ def aplicar(data,p,v):
  raw=frase(v)
  assert len(raw)<=q-p,(hex(p),v,len(raw)//2,(q-p)//2)
  assert controles(raw)==controles(data[p:q]),(hex(p),v)
- if raw.endswith(b'\x02\xfd') and (q-p-len(raw)<=20 or b'\x00\xff' in raw):
+ if raw.endswith(b'\x02\xfd') and (p in (0xdc0,0xd0a) or q-p-len(raw)<=20 or b'\x00\xff' in raw):
   raw=raw[:-2]+bytes(q-p-len(raw))+raw[-2:]
  data[p:q]=raw.ljust(q-p,b'\xff')
 
+# Textos de lançamento e bilheteria com variáveis do jogo.
+for j in range(3):
+ logo='{0%d' % (6+j)+'fd}'
+ banda='{0%d' % (2+j)+'fc}'
+ aplicar(novo,reg[f'43.{j}'][0],'  '+logo+'|      '+banda+'|  NOVO CD!{030a}')
+ cab=logo+'|    '+banda+'|Show {09fc}'
+ aplicar(novo,reg[f'45.{j}'][0],cab+'{030a}')
+ aplicar(novo,reg[f'45.{j+4}'][0],cab+'|Púb {0afc}|Y {0bfc}0000{030a}')
+for k in ('45.3','45.7','43.3'):
+ aplicar(novo,reg[k][0],'Banda mudou|'+('CD' if k=='43.3' else 'Show')+' cancelado{030a}')
+aplicar(novo,reg['44.0'][0],' Selo   {0cfc}| Banda  {05fc}| Faixa {09fc}| Vendas {0afc}| Ienes {0bfc}0000')
+for p,v in {0x17d8:'Holding On',0x17ee:'Last Tear',0x1818:'Sit Back',0x1840:'Give Me',0x1858:'If We Ever Meet',0x187e:'Living for...',0x18a0:'Love That...',0x18ce:'Brown Eyed Rose',0x610a:'Sharira',0x611e:'Boo Town',0x6134:'Bonny',0x60d2:'Air S.',0x60f2:'Domo'}.items():
+ aplicar(novo,p,v)
+for p,v in json.loads((r/'Textos/repertorio.json').read_text('utf8')).items():
+ aplicar(novo,int(p,16),v)
+aplicar(novo,0x18f4,'|{04ff}Faixa atual{00ff}')
+for i in range(2):
+ aplicar(novo,reg[f'56.{i}'][0],' Voz   {09fc}| Guit  {0afc}| Baixo {0bfc}| Bateria {0cfc}| Faixa {0dfc}| '+('Local' if i==0 else 'Selo')+' {0efc}')
+aplicar(novo,reg['56.2'][0],' Show {09fc}| Faixa {0afc}| Falta {0bfc}| Selo {0cfc}| Faixa {0dfc}| Falta {0efc}')
 falas=json.loads((r/'Textos/dialogos.json').read_text('utf8'))
 escolha=bytes.fromhex('0505010402fd000001040104030402fdffff')
 total=0

@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.4 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.5 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,15 +24,27 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.4 | `019951003758b338ae68c24b95d8b202c2c41097df48b6679bf6eca1dc6068b7` |
+| Prévia 0.5 | `4a17213a73cd0f86f45d6092838d96ef1f2c56c921681d6fecea20e26da9854e` |
 
 ## Conteúdo e limites
 
 A prévia traduz a abertura do menu, parte das fichas dos artistas, o teclado, as instruções iniciais, os comandos do escritório, o balanço e partes da cidade, do ranking e das opções. Inclui falas em lojas e no bar, propostas de contrato, custos de shows, avisos e saídas de integrantes. Há adaptações e abreviações devido ao limite das caixas. A fonte de diálogo recebeu ã, á, é, í, ó, ú, ç, ê, ô, â, à e õ.
 
-O catálogo tem 67 entradas de interface, 12 páginas introdutórias e 525 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
+O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 585 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
 
-No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, concluir o lançamento de CD, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, conseguir um contrato sem simulação, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+
+## Testes da prévia 0.5
+
+![Repertório](Testes/opina.png) ![Contrato](Testes/freshdeal.png)
+
+![Divulgação](Testes/cdad.png) ![Aviso](Testes/cdnotice.png)
+
+![Resultado](Testes/venda.png) ![Ranking](Testes/rankcd.png)
+
+Após dois shows no Lift, a Sharira ainda recusava a banda. Simulei um histórico de shows maior apenas na memória do emulador. A imagem compilada mantém as condições do jogo. Com a proposta aceita e a divulgação opcional recusada, o lançamento ocorreu após 12 semanas. Não houve uma etapa separada de gravação manual nesse percurso.
+
+No último teste com Holding On, o jogo registrou 4.238 cópias e 1.280.000 ienes no balanço. No ranking, 128 representa a receita em dezenas de milhares de ienes. Os resultados variam entre partidas. A pergunta de divulgação agora permite prosseguir. Os títulos longos têm abreviações. Ainda há textos e gráficos por traduzir, inclusive em conversas, publicidade e eventos.
 
 ## Testes da prévia 0.4
 
@@ -44,7 +56,7 @@ No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, 
 
 Para testar a formação, três instrumentistas foram liberados temporariamente na memória do emulador. A imagem publicada como patch mantém as regras normais. Em VER BANDA, selecione uma vaga, escolha o vocal e use a direita para passar aos outros instrumentos. Confirme o nome e o logo. No café, a licença de Holding On custou 500 mil ienes. A escolha da fita em SONG LIST liberou ensaio, show e CD.
 
-No ensaio foi possível acessar a mesa de som. Na reserva do Lift, a primeira linha indica o aluguel e a segunda mostra lotação x preço do ingresso. O show na quarta semana teve 45 pessoas e rendeu 90 mil ienes. As três gravadoras recusaram a banda após o primeiro show. A gravação e o lançamento ainda precisam de teste. Permanecem textos japoneses na seleção de música, na divulgação, nos resultados e em outras cenas.
+No ensaio foi possível acessar a mesa de som. Na reserva do Lift, a primeira linha indica o aluguel e a segunda mostra lotação x preço do ingresso. O show na quarta semana teve 45 pessoas e rendeu 90 mil ienes. As três gravadoras recusaram a banda após o primeiro show. O teste posterior usou uma simulação. Permanecem textos japoneses na seleção de música, na divulgação, nos resultados e em outras cenas.
 
 A compilação preserva o fim dos diálogos que antecedem escolhas para evitar menus sem resposta. O teste verificou a compra da música e a reserva da casa. A ficha dos músicos recebeu rótulos menores e o á mudou de posição na fonte.
 
