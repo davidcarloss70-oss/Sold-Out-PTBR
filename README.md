@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.3 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.4 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,15 +24,29 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.3 | `c0f86bad005fc62d373540001663e6fc0875e39e1abf6da8447c99e49dcb11a8` |
+| Prévia 0.4 | `019951003758b338ae68c24b95d8b202c2c41097df48b6679bf6eca1dc6068b7` |
 
 ## Conteúdo e limites
 
 A prévia traduz a abertura do menu, parte das fichas dos artistas, o teclado, as instruções iniciais, os comandos do escritório, o balanço e partes da cidade, do ranking e das opções. Inclui falas em lojas e no bar, propostas de contrato, custos de shows, avisos e saídas de integrantes. Há adaptações e abreviações devido ao limite das caixas. A fonte de diálogo recebeu ã, á, é, í, ó, ú, ç, ê, ô, â, à e õ.
 
-O catálogo tem 67 entradas de interface, 12 páginas introdutórias e 360 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
+O catálogo tem 67 entradas de interface, 12 páginas introdutórias e 525 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
 
-No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, organizar shows e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, concluir o lançamento de CD, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+
+## Testes da prévia 0.4
+
+![Formação](Testes/team4.png) ![Licença](Testes/fee.png)
+
+![Salas](Testes/rooms.png) ![Divulgação](Testes/publicity.png)
+
+![Show no Lift](Testes/stage.png) ![Balanço](Testes/rs.png)
+
+Para testar a formação, três instrumentistas foram liberados temporariamente na memória do emulador. A imagem publicada como patch mantém as regras normais. Em VER BANDA, selecione uma vaga, escolha o vocal e use a direita para passar aos outros instrumentos. Confirme o nome e o logo. No café, a licença de Holding On custou 500 mil ienes. A escolha da fita em SONG LIST liberou ensaio, show e CD.
+
+No ensaio foi possível acessar a mesa de som. Na reserva do Lift, a primeira linha indica o aluguel e a segunda mostra lotação x preço do ingresso. O show na quarta semana teve 45 pessoas e rendeu 90 mil ienes. As três gravadoras recusaram a banda após o primeiro show. A gravação e o lançamento ainda precisam de teste. Permanecem textos japoneses na seleção de música, na divulgação, nos resultados e em outras cenas.
+
+A compilação preserva o fim dos diálogos que antecedem escolhas para evitar menus sem resposta. O teste verificou a compra da música e a reserva da casa. A ficha dos músicos recebeu rótulos menores e o á mudou de posição na fonte.
 
 ## Recompilar
 

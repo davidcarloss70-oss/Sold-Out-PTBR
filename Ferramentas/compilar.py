@@ -108,7 +108,7 @@ def acento(ch,u,v):
  marcas={'́':[(6,2),(7,2),(5,3),(6,3),(4,4),(5,4)],'̀':[(4,2),(5,3),(6,4)],'̂':[(4,4),(5,3),(6,2),(7,3),(8,4)],'̃':[(3,4),(4,3),(5,3),(6,4),(7,4),(8,3)],'̧':[(5,13),(6,14),(5,15),(4,15)]}
  for x,y in marcas[sinal]:tinta(u*12+x,v*16+y,1)
  enc[ch]=bytes([u,v])
-for ch,(x,y) in zip('áéíóúçêôâàõ',[(i,15) for i in range(15,21)]+[(i,14) for i in range(16,21)]):
+for ch,(x,y) in zip('áéíóúçêôâàõ',[(20,12)]+[(i,15) for i in range(16,21)]+[(i,14) for i in range(16,21)]):
  acento(ch,x,y)
 # Letras do menu de gestão. A primeira palavra é compartilhada por duas opções.
 abc={'A':[14,17,17,31,17,17,17],'B':[30,17,17,30,17,17,30],'C':[15,16,16,16,16,16,15],'D':[30,17,17,17,17,17,30],'E':[31,16,16,30,16,16,31],'F':[31,16,16,30,16,16,16],'G':[15,16,16,23,17,17,15],'I':[14,4,4,4,4,4,14],'L':[16,16,16,16,16,16,31],'M':[17,27,21,21,17,17,17],'N':[17,25,25,21,19,19,17],'O':[14,17,17,17,17,17,14],'P':[30,17,17,30,16,16,16],'R':[30,17,17,30,20,18,17],'S':[15,16,16,14,1,1,30],'T':[31,4,4,4,4,4,4],'U':[17,17,17,17,17,17,14],'V':[17,17,17,17,17,10,4],'X':[17,17,10,4,10,17,17],'0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],' ':[0]*7}
@@ -172,7 +172,7 @@ def aplicar(data,p,v):
  raw=frase(v)
  assert len(raw)<=q-p,(hex(p),v,len(raw)//2,(q-p)//2)
  assert controles(raw)==controles(data[p:q]),(hex(p),v)
- if raw.endswith(b'\x02\xfd') and q-p-len(raw)<=20:
+ if raw.endswith(b'\x02\xfd') and (q-p-len(raw)<=20 or b'\x00\xff' in raw):
   raw=raw[:-2]+bytes(q-p-len(raw))+raw[-2:]
  data[p:q]=raw.ljust(q-p,b'\xff')
 
@@ -299,7 +299,8 @@ for x,y,w,s in [(8,40,47,'EUA'),(70,40,38,'MASC'),(146,72,52,'FEM'),(96,72,31,'R
  texto(0x2d800,x,y,w,16,s,14,15,True)
 textura('BANDNAME')
 for x,y,w,h,s in [(36,5,88,15,'INTEGRANTES'),(5,50,72,15,'VOZ'),(5,66,72,15,'GUITARRA'),(5,82,72,15,'BAIXO'),(5,98,72,15,'BATERIA'),(8,132,83,15,'EMPRESA'),(8,161,83,14,'BANDA')]:
- texto(0x21800,x,y,w,h,s,12,1)
+ texto(0x21800,x,y,w,h,' ' if x==5 else s,12,1)
+ if x==5: texto(0x21800,x,y,52,h,{'GUITARRA':'GUIT','BATERIA':'BATER'}.get(s,s),12,1)
 with tmp.open('r+b') as g:
  for arquivo,b,novo in sorted(edits,key=lambda item: files[item[0]][0]):
   for i in range(0,len(b),2048):
