@@ -153,7 +153,7 @@ assert len(bloco)<=0x182a-0x128e
 edits=[('/RC/G/TSR.RC',b,novo)]
 for z in range(5):
  k=f'/RC/G/RM/R0{z}.RC'
- antes=get(k)[:0x3000]
+ antes=get(k)
  depois=bytearray(antes)
  depois[0x128e:0x182a]=bloco.ljust(0x182a-0x128e,b'\xff')
  for p,end,v in [(0x2fae,0x2fcc,' Repetir tudo?|'),(0x2fce,0x2fe0,' OK| Não|'),(0x2fe2,0x2ff6,' Entendi!|')]:
@@ -172,7 +172,7 @@ def aplicar(data,p,v):
  raw=frase(v)
  assert len(raw)<=q-p,(hex(p),v,len(raw)//2,(q-p)//2)
  assert controles(raw)==controles(data[p:q]),(hex(p),v)
- if raw.endswith(b'\x02\xfd') and (p in (0xdc0,0xd0a) or q-p-len(raw)<=20 or b'\x00\xff' in raw):
+ if raw.endswith(b'\x02\xfd') and (p in (0xdc0,0xd0a,0x2cd8,0x2f70) or data[q+2:q+10]==bytes.fromhex('00000505010402fd') or q-p-len(raw)<=20 or b'\x00\xff' in raw):
   raw=raw[:-2]+bytes(q-p-len(raw))+raw[-2:]
  data[p:q]=raw.ljust(q-p,b'\xff')
 
@@ -347,6 +347,31 @@ for i,legenda in enumerate(legendas):
   if not grupo:continue
   xs,ys=zip(*grupo)
   texto(o,min(xs)-1,min(ys)-1,max(xs)-min(xs)+3,12,legenda,0,150)
+# Bilhetes do mural, com a inclinação de cada papel.
+for path,ori,buf in edits[1:6]:
+ o=0x9d800 if path.endswith('R01.RC') else 0x9d000
+ assert buf[o:o+8]==bytes.fromhex('1000000008000000')
+ a=o+20+struct.unpack_from('<I',buf,o+8)[0]
+ def ponto(x,y,cor=None):
+  p=a+128*y+x//2
+  b=4*(x%2)
+  if cor is None:return (buf[p]>>b)&15
+  buf[p]=buf[p]&~(15<<b)|cor<<b
+ for x,y,m,label in [(34,30,.14,'FALAR'),(88,29,-.05,'ENSAIO'),(145,29,.10,'SHOWS'),(203,32,-.13,'LANÇAR CD'),(34,89,.05,'FITAS'),(90,88,.14,'DESFAZER'),(146,88,.11,'TROCAR')]:
+  for v in range(-10,19):
+   for u in range(-25,26):
+    i=x+u;j=y+v+round(m*u)
+    if ponto(i,j) and all(ponto(i+dx,j+dy) for dx,dy in [(0,1),(0,-1),(1,0),(-1,0)]):ponto(i,j,1)
+  lines=['FIM DA','BANDA'] if label=='DESFAZER' else label.split()
+  for j,line in enumerate(lines):
+   for k,ch in enumerate(line):
+    for row,mask in enumerate(abc['C' if ch=='Ç' else ch]):
+     for col in range(5):
+      if mask&(16>>col):
+       u=6*k-3*len(line)+col
+       v=row+(0 if len(lines)==1 else -6+j*11)
+       ponto(x+u,y+v+round(m*u),15)
+    if ch=='Ç':ponto(x+6*k-3*len(line)+2,y+2,15)
 with tmp.open('r+b') as g:
  for arquivo,b,novo in sorted(edits,key=lambda item: files[item[0]][0]):
   for i in range(0,len(b),2048):
