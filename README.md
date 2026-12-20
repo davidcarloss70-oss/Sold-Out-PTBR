@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.5 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.6 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,15 +24,25 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.5 | `4a17213a73cd0f86f45d6092838d96ef1f2c56c921681d6fecea20e26da9854e` |
+| Prévia 0.6 | `adeeb38c011bb33328e18bead3d701c12096e4fd581e29964a5ebbaa3d6f1ace` |
 
 ## Conteúdo e limites
 
 A prévia traduz a abertura do menu, parte das fichas dos artistas, o teclado, as instruções iniciais, os comandos do escritório, o balanço e partes da cidade, do ranking e das opções. Inclui falas em lojas e no bar, propostas de contrato, custos de shows, avisos e saídas de integrantes. Há adaptações e abreviações devido ao limite das caixas. A fonte de diálogo recebeu ã, á, é, í, ó, ú, ç, ê, ô, â, à e õ.
 
-O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 585 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
+O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 661 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
 
 No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, conseguir um contrato sem simulação, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+
+## Testes da prévia 0.6
+
+![Publicidade de shows](Testes/showpub.png) ![Publicidade de CDs](Testes/cdpub.png)
+
+![Venda antecipada](Testes/ev6.png) ![Derrota](Testes/derrota.png)
+
+As quatro listas de publicidade mantêm os valores e as opções bloqueadas. No emulador, a venda antecipada descontou 20 mil ienes e a crítica em revista descontou 300 mil. Foram adaptadas as legendas de 19 ações de divulgação. A venda antecipada foi conferida na tela de eventos. Há novas conversas sobre a formação da banda, o trabalho e a relação entre integrantes.
+
+O compilador usa Ferramentas/porta.py para editar a placa e a mensagem de derrota no vídeo STR v3. Os quadros foram decodificados diretamente da imagem traduzida. A derrota ainda precisa de teste durante a campanha. O vídeo de encerramento com a apresentação e os créditos permanece original. Restam conversas, eventos e elementos gráficos sem tradução.
 
 ## Testes da prévia 0.5
 

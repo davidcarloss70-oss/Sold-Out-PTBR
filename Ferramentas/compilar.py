@@ -241,7 +241,7 @@ for k,lista in falas.items():
  path='/RC/G/'+k+'.RC'
  ori=get(path)
  assert ori[0]==7
- ori=ori[:2048+((int.from_bytes(ori[4:8],'little')+2047)//2048)*2048]
+ if k!='TW/B19':ori=ori[:2048+((int.from_bytes(ori[4:8],'little')+2047)//2048)*2048]
  buf=bytearray(ori)
  for p,v in lista.items():aplicar(buf,int(p,16),v)
  contrato=bytes.fromhex('0000041705170c04000602fd0000041705170b040005010402fdffff')
@@ -320,6 +320,33 @@ textura('BANDNAME')
 for x,y,w,h,s in [(36,5,88,15,'INTEGRANTES'),(5,50,72,15,'VOZ'),(5,66,72,15,'GUITARRA'),(5,82,72,15,'BAIXO'),(5,98,72,15,'BATERIA'),(8,132,83,15,'EMPRESA'),(8,161,83,14,'BANDA')]:
  texto(0x21800,x,y,w,h,' ' if x==5 else s,12,1)
  if x==5: texto(0x21800,x,y,52,h,{'GUITARRA':'GUIT','BATERIA':'BATER'}.get(s,s),12,1)
+# Cartazes de publicidade, versões completas e reduzidas.
+abc['K']=[17,18,20,24,20,18,17]
+shows=['VENDA ANTECIPADA','PANFLETOS','CARTAZES NA RUA','GUIA DA CIDADE','REVISTA MUSICAL','DIVULGAÇÃO NA RUA','JORNAIS E REVISTAS','ANÚNCIO NO RÁDIO','ANÚNCIO NA TV']
+cds=['CRÍTICA EM REVISTA','CARTAZES E BRINDES','ENTREVISTA','GUIA DA CIDADE','REVISTA MUSICAL','JORNAIS E REVISTAS','ANÚNCIO NO RÁDIO','VIDEOCLIPE','ANÚNCIO NA TV','PARCERIA COM TV']
+buf=next(data for path,orig,data in edits if path=='/RC/G/TW/B19.RC')
+for o,labels,lim,cor in [(0x3c000,shows,9,62),(0x4a800,shows,3,62),(0x59000,cds,10,64),(0x65800,cds,5,64)]:
+ texto(o,14,10,143,14,'DIVULGAR '+('SHOW' if labels is shows else 'CD'),cor,1,True)
+ for i,s in enumerate(labels):
+  y=25+i*16
+  texto(o,17,y,141,15,s,cor,1,True)
+  if i>=lim:
+   a=o+20+struct.unpack_from('<I',buf,o+8)[0]
+   pos=a+(y+7)*224+17
+   buf[pos:pos+141]=bytes([4 if labels is shows else 2])*141
+ texto(o,17,25+len(labels)*16,110,15,'CONCLUIR',cor,1,True)
+# Legendas dos eventos de divulgação no quadro e na lista.
+legendas=['VENDA ANTECIPADA','PANFLETAGEM','CARTAZES NA RUA','GUIA DA CIDADE','REVISTA MUSICAL','DIVULGAÇÃO NA RUA','AGENDA DO JORNAL','COMERCIAL DE RÁDIO','ANÚNCIO NA TV','CRÍTICA NA REVISTA','CARTAZES NAS LOJAS','ENTREVISTA','GUIA DA CIDADE','REVISTA MUSICAL','AGENDA DO JORNAL','COMERCIAL DE RÁDIO','GRAVANDO O CLIPE','COMERCIAL DE TV','PARCERIA NA TV']
+for i,legenda in enumerate(legendas):
+ textura(f'PR/PR{i:02}')
+ o=0x12800
+ a=o+20+struct.unpack_from('<I',buf,o+8)[0]
+ pontos=[(j%256,j//256) for j,v in enumerate(buf[a:a+65536]) if not v]
+ for centro in (True,False):
+  grupo=[(x,y) for x,y in pontos if (137<=y<=152)==centro]
+  if not grupo:continue
+  xs,ys=zip(*grupo)
+  texto(o,min(xs)-1,min(ys)-1,max(xs)-min(xs)+3,12,legenda,0,150)
 with tmp.open('r+b') as g:
  for arquivo,b,novo in sorted(edits,key=lambda item: files[item[0]][0]):
   for i in range(0,len(b),2048):
@@ -338,6 +365,12 @@ with tmp.open('r+b') as g:
     chunk=s[j:end]
     patch+=struct.pack('<QB',off+j,len(chunk))+chunk
     j=end
+ from porta import porta
+ for off,old,s in porta(f,*files['/RC/STR/GAMEOVER.STR'],abc,fix):
+  g.seek(off);g.write(s)
+  for j in range(24,2352,255):
+   chunk=s[j:j+255]
+   if chunk!=old[j:j+255]:patch+=struct.pack('<QB',off+j,len(chunk))+chunk
 f.close()
 tmp.replace(dest)
 dest.with_suffix('.cue').write_text('FILE "Sold-Out-PTBR.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n','ascii')
