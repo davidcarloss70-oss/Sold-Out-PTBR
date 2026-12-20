@@ -1,0 +1,11 @@
+ROM/
+Edicoes/
+Backups/
+*.bin
+*.cue
+*.iso
+*.chd
+*.zip
+__pycache__/
+*.pyc
+*.tmp

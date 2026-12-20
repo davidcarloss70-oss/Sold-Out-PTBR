@@ -1,0 +1,302 @@
+from pathlib import Path
+import json,struct,hashlib,shutil
+r=Path(__file__).resolve().parents[1]
+src=r/'ROM/Sold Out (Japan).bin'
+sha='867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1'
+if hashlib.file_digest(src.open('rb'),'sha256').hexdigest()!=sha:raise ValueError('Disco diferente de SLPS-00597')
+f=src.open('rb')
+def read(l,n):
+ f.seek(l*2352)
+ return b''.join(f.read(2352)[24:2072] for _ in range((n+2047)//2048))[:n]
+files={}
+def rec(b,path=''):
+ l,n=struct.unpack_from('<I4xI',b,2)
+ if not b[25]&2:files[path]=(l,n);return
+ data=read(l,n);i=0
+ while i<n:
+  if not data[i]:i+=2048-i%2048;continue
+  a=data[i:i+data[i]];i+=len(a)
+  if a[33]>1:rec(a,path+'/'+a[33:33+a[32]].decode().split(';')[0])
+rec(read(16,2048)[156:])
+def get(k):return read(*files[k])
+exe=get('/SLPS_005.97')
+import unicodedata
+chars=unicodedata.normalize('NFKC',exe[0x7c4a4:0x7c648].decode('cp932').replace('”','"').replace('…','…').replace('…','~'))
+b=get('/RC/G/TSR.RC')
+def dec(a):
+ v=''
+ for x,y in zip(a[::2],a[1::2]):
+  if y&63<10 and x<=20:v+=unicodedata.normalize('NFC',chars[(y&63)*21+x]+{0:'',128:'\u3099',64:'\u309a'}.get(y&192,''))
+  elif y==253:v+='|'
+  else:v+='?'
+ return v
+def records(b):
+ for i in range(0,struct.unpack_from('<I',b,2048)[0],4):
+  p=2048+struct.unpack_from('<I',b,2048+i)[0]
+  n=struct.unpack_from('<H',b,p+4)[0]
+  yield i//4,p,n
+def banco(b):
+ for i,p,n in records(b):
+  first=struct.unpack_from('<I',b,p)[0]+2048
+  if not p+8<=first<=p+512:continue
+  h=b[first:2048+struct.unpack_from('<I',b,p+4)[0]]
+  if len(h) not in (10,22):continue
+  for j in range(p+4,first,4):
+   q=2048+struct.unpack_from('<I',b,j)[0]
+   e=next((x for x in range(q,min(q+1500,len(b)),2) if b[x:x+2]==b'\xff\xff'),q)
+   if e>q:yield f'{i}.{(j-p)//4-1}',q,(e-q)//2,h,dec(b[q:e])
+F={};B={};T={}
+for i in range(256):
+ j=(i<<1)^(0x11d if i&128 else 0)
+ F[i]=j;B[i^j]=i
+ x=i
+ for _ in range(8):x=(x>>1)^(0xd8018001 if x&1 else 0)
+ T[i]=x
+def ecc(data,m,n,mult,inc):
+ out=bytearray(2*m)
+ for k in range(m):
+  i=(k>>1)*mult+(k&1)
+  a=b=0
+  for _ in range(n):
+   x=data[i];i=(i+inc)%(m*n)
+   a=F[a^x];b^=x
+  a=B[F[a]^b]
+  out[k]=a;out[k+m]=a^b
+ return out
+def fix(s):
+ assert s[15]==2 and not s[18]&32 and s[16:20]==s[20:24]
+ v=0
+ for x in s[16:2072]:v=(v>>8)^T[(v^x)&255]
+ struct.pack_into('<I',s,2072,v)
+ head=s[12:16];s[12:16]=bytes(4)
+ s[2076:2248]=ecc(s[12:],86,24,2,86)
+ s[2248:]=ecc(s[12:],52,43,86,88)
+ s[12:16]=head
+ return s
+
+t=json.loads((r/'Textos/pt-BR.json').read_text('utf8'))
+enc={ch:bytes([i%21,i//21]) for i,ch in enumerate(chars) if ch.isascii() and ch.isalnum()}
+enc.update({' ':bytes(2),'|':b'\x02\xfd','ã':b'\x14\x08','?':b'\x12\x02','!':b'\x11\x02','.':b'\x13\x03'})
+enc.update({'@':bytes([0,252]),'#':bytes([1,252]),'$':bytes([2,252])})
+enc[',']=bytes([20,2])
+novo=bytearray(b)
+# Fonte de 4 bits, 12 x 16. Copiar o a e acrescentar o til.
+for y in range(16):
+ dest=0xa220+(128+y)*128+120
+ orig=0xa220+(112+y)*128
+ novo[dest:dest+6]=b[orig:orig+6]
+for y,row in enumerate(['   11  1    ','  1  11     ']):
+ for x,c in enumerate(row):
+  if c=='1':novo[0xa220+(130+y)*128+120+x//2]|=1<<((x%2)*4)
+# Células livres na página de fonte TIM, 12 x 16 pixels por letra.
+import unicodedata as ud
+def pixel(x,y):
+ p=0xa220+y*128+x//2
+ return (novo[p]>>((x%2)*4))&15
+def tinta(x,y,v):
+ p=0xa220+y*128+x//2
+ shift=(x%2)*4
+ novo[p]=(novo[p]&~(15<<shift))|(v<<shift)
+def acento(ch,u,v):
+ base,sinal=ud.normalize('NFD',ch)
+ sx,sy=enc[base]
+ assert not any(pixel(u*12+x,v*16+y) for x in range(12) for y in range(16))
+ for y in range(16):
+  for x in range(12):
+   if base=='i' and y<6:continue
+   tinta(u*12+x,v*16+y,pixel(sx*12+x,sy*16+y))
+ marcas={'́':[(6,2),(7,2),(5,3),(6,3),(4,4),(5,4)],'̀':[(4,2),(5,3),(6,4)],'̂':[(4,4),(5,3),(6,2),(7,3),(8,4)],'̃':[(3,4),(4,3),(5,3),(6,4),(7,4),(8,3)],'̧':[(5,13),(6,14),(5,15),(4,15)]}
+ for x,y in marcas[sinal]:tinta(u*12+x,v*16+y,1)
+ enc[ch]=bytes([u,v])
+for ch,(x,y) in zip('áéíóúçêôâàõ',[(i,15) for i in range(15,21)]+[(i,14) for i in range(16,21)]):
+ acento(ch,x,y)
+# Letras do menu de gestão. A primeira palavra é compartilhada por duas opções.
+abc={'A':[14,17,17,31,17,17,17],'B':[30,17,17,30,17,17,30],'C':[15,16,16,16,16,16,15],'D':[30,17,17,17,17,17,30],'E':[31,16,16,30,16,16,31],'F':[31,16,16,30,16,16,16],'G':[15,16,16,23,17,17,15],'I':[14,4,4,4,4,4,14],'L':[16,16,16,16,16,16,31],'M':[17,27,21,21,17,17,17],'N':[17,25,25,21,19,19,17],'O':[14,17,17,17,17,17,14],'P':[30,17,17,30,16,16,16],'R':[30,17,17,30,20,18,17],'S':[15,16,16,14,1,1,30],'T':[31,4,4,4,4,4,4],'U':[17,17,17,17,17,17,14],'V':[17,17,17,17,17,10,4],'X':[17,17,10,4,10,17,17],'0':[14,17,19,21,25,17,14],'1':[4,12,4,4,4,4,14],' ':[0]*7}
+def rotulo(x,y,w,s):
+ for i in range(w):
+  for j in range(16):tinta(x+i,y+j,0)
+ for i,ch in enumerate(s):
+  for j,k in enumerate([0,1,1,2,3,4,4,5,5,6]):
+   for col in range(5):
+    if abc[ch][k]&(16>>col):
+     u=x+2+i*(7 if len(s)*7<=w else 6)+col
+     tinta(u+1,y+4+j,11)
+     tinta(u,y+3+j,1)
+rotulo(72,160,48,'OPCOES')
+for i,j in [(18,13),(19,14),(18,15),(17,15),(24,1),(25,0),(26,1),(27,1),(28,0)]:tinta(72+i,160+j,1)
+rotulo(120,160,58,'DIVULGAR')
+rotulo(96,208,124,'NOVA SEMANA')
+rotulo(0,224,106,'VISITAR A CIDADE')
+rotulo(0,240,36,'VER')
+rotulo(36,240,46,'TOP 10')
+rotulo(84,240,56,'BANDA')
+reg={k:(p,n,h) for k,p,n,h,s in banco(b)}
+for k,v in t.items():
+ p,n,h=reg[k]
+ assert len(v)<=n and max(map(len,v.split('|'))) < h[6],(k,v,n)
+ novo[p:p+2*n]=b''.join(enc[ch] for ch in v).ljust(2*n,b'\xff')
+for k in ('6.0','6.1','6.2'):
+ p,n,h=reg[k]
+ novo[p+2*n-16:p+2*n-2]=b''.join(enc[ch] for ch in 'Tipo OK')
+ptr=list(records(b))[6][1]+4
+novo[ptr:ptr+8]=b[ptr+4:ptr+8]+b[ptr:ptr+4]
+assert len(novo)==len(b)
+ed=r/'Edicoes';ed.mkdir(exist_ok=True)
+dest=ed/'Sold-Out-PTBR.bin'
+tmp=dest.with_suffix('.tmp')
+if not tmp.exists() or hashlib.file_digest(tmp.open("rb"),"sha256").hexdigest()!=sha:shutil.copyfile(src,tmp)
+patch=bytearray(b'PPF30\x02'+b'Sold Out PT-BR SLPS-00597'.ljust(50)+bytes(4))
+intro=json.loads((r/'Textos/jennifer.json').read_text('utf8'))
+assert len(intro)==12 and all(len(v.split('|'))<=3 and max(map(len,v.split('|')))<=22 for v in intro)
+bloco=bytes.fromhex('030a02fd').join(b''.join(enc[x] for x in v) for v in intro)
+assert len(bloco)<=0x182a-0x128e
+edits=[('/RC/G/TSR.RC',b,novo)]
+for z in range(5):
+ k=f'/RC/G/RM/R0{z}.RC'
+ antes=get(k)[:0x3000]
+ depois=bytearray(antes)
+ depois[0x128e:0x182a]=bloco.ljust(0x182a-0x128e,b'\xff')
+ for p,end,v in [(0x2fae,0x2fcc,' Repetir tudo?|'),(0x2fce,0x2fe0,' OK| Não|'),(0x2fe2,0x2ff6,' Entendi!|')]:
+  raw=b''.join(enc[x] for x in v)
+  assert len(raw)<=end-p
+  depois[p:end]=raw.ljust(end-p,b'\xff')
+ edits.append((k,antes,depois))
+import re
+def frase(v):
+ partes=re.split(r'(\{[0-9a-fA-F]{4}\})',v)
+ return b''.join(bytes.fromhex(x[1:-1]) if x.startswith('{') else b''.join(enc[c] for c in x) for x in partes)
+def controles(buf):
+ return [buf[i:i+2] for i in range(0,len(buf),2) if buf[i+1]>=252 and buf[i:i+2]!=b'\x02\xfd' or buf[i:i+2]==b'\x03\x0a']
+def aplicar(data,p,v):
+ q=next(i for i in range(p,len(data),2) if data[i:i+2]==b'\xff\xff')
+ raw=frase(v)
+ assert len(raw)<=q-p,(hex(p),v,len(raw)//2,(q-p)//2)
+ assert controles(raw)==controles(data[p:q]),(hex(p),v)
+ if raw.endswith(b'\x02\xfd') and q-p-len(raw)<=20:
+  raw=raw[:-2]+bytes(q-p-len(raw))+raw[-2:]
+ data[p:q]=raw.ljust(q-p,b'\xff')
+
+falas=json.loads((r/'Textos/dialogos.json').read_text('utf8'))
+escolha=bytes.fromhex('0505010402fd000001040104030402fdffff')
+total=0
+for i in range(1,21):
+ k=f'TW/B{i:02}'
+ falas.setdefault(k,{})
+for p,v in [(0x6d76,'   Sem shows ainda'),(0x6d9c,'   Sem CDs ainda'),(0x6dc2,'   Nenhuma banda'),(0x6dec,'Sem planos')]:
+ aplicar(novo,p,v)
+for k in ('38.8','38.16','38.21'):
+ p,n,h=reg[k]
+ aplicar(novo,p,'       {01fc} Ltda')
+for z in range(3):
+ p,n,h=reg[f'28.{z}']
+ aplicar(novo,p,'Banda {'+'0'+str(2+z)+'fc}|Logo |{0'+str(6+z)+'fd}{00ff}|          | Confirmar?|   Sim Não')
+for k,lista in falas.items():
+ if k.startswith('RM/'):
+  for _,_,buf in edits[1:6]:
+   for p,v in lista.items():aplicar(buf,int(p,16),v)
+  continue
+ path='/RC/G/'+k+'.RC'
+ ori=get(path)
+ assert ori[0]==7
+ ori=ori[:2048+((int.from_bytes(ori[4:8],'little')+2047)//2048)*2048]
+ buf=bytearray(ori)
+ for p,v in lista.items():aplicar(buf,int(p,16),v)
+ contrato=bytes.fromhex('0000041705170c04000602fd0000041705170b040005010402fdffff')
+ total+=buf.count(contrato)
+ buf=buf.replace(contrato,frase(' Aceito| Não|')+b'\xff\xff')
+ assert len(buf)==len(ori)
+ total+=buf.count(escolha)
+ buf=buf.replace(escolha,frase('OK| Não|')+b'\xff\xff')
+ if buf!=ori:edits.append((path,ori,buf))
+print('Opções:',total)
+# Botão inicial na textura de 8 bits.
+k='/RC/G/TITLE.RC'
+ori=get(k)
+buf=bytearray(ori)
+for j in range(16):
+ linha=0x13220+j*256+80
+ buf[linha:linha+84]=bytes(84)
+for i,ch in enumerate('APERTE START'):
+ for j,mask in enumerate([0,0,1,1,2,3,3,4,5,5,6,6]):
+  for col in range(5):
+   if abc[ch][mask]&(16>>col):
+    pos=0x13220+(j+2)*256+80+i*7+(11-j)//6+col
+    buf[pos+256]=1
+    buf[pos]=2
+edits.append((k,ori,buf))
+# Rótulos em texturas TIM. O desenho usa índices das paletas do jogo.
+abc.update({'W':[17,17,17,21,21,21,10],'H':[17,17,17,31,17,17,17],'J':[7,2,2,2,2,18,12],'Q':[14,17,17,17,21,18,13],'Y':[17,17,10,4,4,4,4],'Z':[31,1,2,4,8,16,31],'?':[14,17,1,2,4,0,4]})
+def textura(nome):
+ global buf
+ k='/RC/G/'+nome+'.RC'
+ ori=get(k)
+ buf=bytearray(ori)
+ edits.append((k,ori,buf))
+def texto(o,x,y,w,h,s,cor,fundo=None,alinha=False):
+ import unicodedata as ud
+ bits=4 if buf[o+4]==8 else 8
+ a=o+20+struct.unpack_from('<I',buf,o+8)[0]
+ stride=struct.unpack_from('<H',buf,a-4)[0]*2
+ def put(u,v,c):
+  assert 0<=u<w and 0<=v<h,(s,u,v)
+  off=a+(y+v)*stride+(x+u)*bits//8
+  if bits==8:buf[off]=c
+  else:
+   n=((x+u)%2)*4
+   buf[off]=(buf[off]&~(15<<n))|(c<<n)
+ for j in range(h):
+  base=fundo if fundo is not None else buf[a+stride*(y+j)+x+w]
+  for i in range(w):put(i,j,base)
+ dx=min(8,(w+1)//len(s))
+ assert dx>=6,s
+ x0=0 if alinha else (w-dx*len(s)+1)//2
+ top=(h-7)//2
+ for i,ch in enumerate(s):
+  letra=ud.normalize('NFD',ch)
+  x1=x0+dx*i
+  for j,mask in enumerate(abc[letra[0]]):
+   for col in range(5):
+    if mask&(16>>col):put(x1+col,top+j,cor)
+  if len(letra)>1:
+   for u,v in {'́':[(2,-1),(3,-2)],'̃':[(1,-1),(2,-2),(3,-1),(4,-2)],'̧':[(2,7),(1,8)],'Ê':[],'̂':[(1,-1),(2,-2),(3,-1)]}[letra[1]]:put(x1+u,top+v,cor)
+textura('SYUSHI')
+texto(0x2000,54,32,127,14,'BALANÇO',195,alinha=True)
+for x,y,w,h,s in [(55,48,26,31,'ENT'),(55,97,27,30,'SAI'),(82,48,64,15,'SHOWS'),(82,64,64,15,'CDS'),(56,80,89,14,'RECEITA'),(83,97,62,14,'SALÁRIOS'),(83,112,62,15,'DESPESAS'),(56,128,89,14,'GASTOS'),(56,145,89,14,'RESULTADO'),(56,160,89,15,'SALDO ANT'),(56,177,89,15,'TOTAL')]:
+ texto(0x2000,x,y,w,h,s,195,buf[0x2220+(y+1)*256+150])
+textura('PSEL')
+texto(0x15000,22,19,123,28,'QUEM É VOCÊ?',219)
+for x,y,w,s in [(121,17,65,'PAÍS'),(124,43,30,'IDADE'),(207,43,28,'SEXO'),(126,63,66,'NASCIMENTO'),(126,81,78,'SANGUE'),(126,99,77,'ALTURA PESO'),(30,120,81,'VOZ')]:
+ texto(0x25000,x,y,w,16,s,13,5,True)
+for y,s in [(106,'SEU NOME'),(146,'EMPRESA')]:texto(0x49800,5,y,98,14,s,13,1,True)
+abc['K']=[17,18,20,24,20,18,17]
+for y,s in [(136,'SOUL COM VOZ POTENTE'),(152,'POP COM VOZ CRISTALINA'),(176,'ROCK COM VOZ FORTE'),(200,'ROCK COM VOZ ROUCA'),(224,'POP ROCK COM VOZ AGUDA')]:
+ texto(0x2d800,8,y,240,16,s,14,15,True)
+for x,y,w,s in [(8,40,47,'EUA'),(70,40,38,'MASC'),(146,72,52,'FEM'),(96,72,31,'RU'),(104,104,45,'JAPÃO'),(96,56,39,'ITÁLIA')]:
+ texto(0x2d800,x,y,w,16,s,14,15,True)
+textura('BANDNAME')
+for x,y,w,h,s in [(36,5,88,15,'INTEGRANTES'),(5,50,72,15,'VOZ'),(5,66,72,15,'GUITARRA'),(5,82,72,15,'BAIXO'),(5,98,72,15,'BATERIA'),(8,132,83,15,'EMPRESA'),(8,161,83,14,'BANDA')]:
+ texto(0x21800,x,y,w,h,s,12,1)
+with tmp.open('r+b') as g:
+ for arquivo,b,novo in sorted(edits,key=lambda item: files[item[0]][0]):
+  for i in range(0,len(b),2048):
+   part=novo[i:i+2048]
+   if part==b[i:i+2048]:continue
+   off=(files[arquivo][0]+i//2048)*2352
+   g.seek(off);s=bytearray(g.read(2352))
+   assert fix(s[:])==s and s[24:2072]==b[i:i+2048]
+   old=bytes(s);s[24:2072]=part
+   g.seek(off);g.write(fix(s))
+   j=24
+   while j<2352:
+    if s[j]==old[j]:j+=1;continue
+    end=j+1
+    while end<min(j+255,2352) and s[end:end+5]!=old[end:end+5]:end+=1
+    chunk=s[j:end]
+    patch+=struct.pack('<QB',off+j,len(chunk))+chunk
+    j=end
+f.close()
+tmp.replace(dest)
+dest.with_suffix('.cue').write_text('FILE "Sold-Out-PTBR.bin" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n','ascii')
+(r/'Patches').mkdir(exist_ok=True)
+(r/'Patches/Sold-Out-PTBR.ppf').write_bytes(patch)
+print(len(t),hashlib.file_digest(dest.open('rb'),'sha256').hexdigest())
