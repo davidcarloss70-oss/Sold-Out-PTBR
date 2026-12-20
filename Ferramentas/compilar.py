@@ -184,12 +184,36 @@ for i in range(1,21):
  falas.setdefault(k,{})
 for p,v in [(0x6d76,'   Sem shows ainda'),(0x6d9c,'   Sem CDs ainda'),(0x6dc2,'   Nenhuma banda'),(0x6dec,'Sem planos')]:
  aplicar(novo,p,v)
+# Os bancos 11 e 71 repetem a mesma lista. Reaproveite as duas áreas
+# e redirecione as duas séries de ponteiros para cada nome latino.
+for base in (0xecc,0x7e5c):novo[base:base+8]=frase('MIKE')
+artistas=['FLASH','JUDI','CRYSTAL','KENJI','ROBINSON','STEVE','EDGE','BOBBY','NAOMI','B.BRUCE','SHERRY','C.JORDAN','JACKSON','HIRO','AXEL','STEWART','JULIA','MARSHALL','TANAKA']
+for i in (11,71):
+ inicio=reg[f'{i}.0'][0]
+ ultimo,n,_=reg[f'{i}.18']
+ cursor=inicio
+ for j in (range(10) if i==11 else range(10,19)):
+  raw=frase(artistas[j])+b'\xff\xff'
+  assert cursor+len(raw)<=ultimo+2*n+2
+  novo[cursor:cursor+len(raw)]=raw
+  for idx in (11,71):
+   base=list(records(b))[idx][1]
+   struct.pack_into('<I',novo,base+4+4*j,cursor-2048)
+  cursor+=len(raw)
 for k in ('38.8','38.16','38.21'):
  p,n,h=reg[k]
  aplicar(novo,p,'       {01fc} Ltda')
 for z in range(3):
  p,n,h=reg[f'28.{z}']
  aplicar(novo,p,'Banda {'+'0'+str(2+z)+'fc}|Logo |{0'+str(6+z)+'fd}{00ff}|          | Confirmar?|   Sim Não')
+for _,_,buf in edits[1:6]:
+ assert buf[0xdd8:0xddc]==bytes.fromhex('f2050100')
+ assert 0x128e+len(bloco)+2<=0x17ec
+ struct.pack_into('<I',buf,0xdd8,0x10000+0x17ec-2048)
+ struct.pack_into('<h',buf,0xdde,44)
+ struct.pack_into('<H',buf,0xde2,9)
+ opcoes=frase(' Falar   Demitir')+b'\xff\xff'
+ buf[0x17ec:0x17ec+len(opcoes)]=opcoes
 for k,lista in falas.items():
  if k.startswith('RM/'):
   for _,_,buf in edits[1:6]:

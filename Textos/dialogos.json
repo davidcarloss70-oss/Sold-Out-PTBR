@@ -61,7 +61,10 @@
     "ce8": "    Desfazer a banda",
     "d12": "  Trocar integrantes",
     "e6c": "{04ff}Vazia {00ff}",
-    "e32": " Outros"
+    "e32": " Outros",
+    "ea6": "0k ",
+    "eae": "M ",
+    "eb4": "S"
   },
   "TW/B07": {
     "cfa": "Boas compras|",
@@ -201,15 +204,15 @@
     "14da": "Oi,{28fe}{02fe} você é vocalista?|",
     "169e": "Rock?{28fe}{02fe} Do pesado?|",
     "15b6": " Rock| Reggae| Jazz|",
-    "1e1c": "STEWART|Bateria 100 mil|Assinar?{00ff}|",
     "1eb2": "STEWART topou{00ff}|",
-    "2474": "B.JACKSON|Baixo 500 mil|Assinar?{00ff}|",
     "2594": "B.JACKSON topou{00ff}|",
-    "28a6": "MICHAEL|Voz 500 mil|Assinar?{00ff}|",
     "2990": "MICHAEL topou{00ff}|",
-    "2ac2": "MICHAEL|Voz 500 mil|Assinar?{00ff}|",
-    "3306": "TANAKA|Bateria 200 mil|Assinar?{00ff}|",
-    "3428": "TANAKA topou{00ff}|"
+    "3428": "TANAKA topou{00ff}|",
+    "1d50": "Quê?{28fe}{02fe} Sem baterista?{28fe}{02fe}|Que sorte!{030a}|Quero algo novo.{28fe}{02fe}|Deixe o ritmo comigo!{030a}|Aceito todo desafio.{030a}{01fd}{00fd}{04ff}STEWART|Bateria 100 mil|Assinar?{00ff}|",
+    "23be": "Oh!{28fe}{02fe} Busca músicos?{030a}|Precisa de baixista?{28fe}{02fe}|Se pagar, eu topo.{030a}{01fd}{00fd}{04ff}B.JACKSON|Baixo 500 mil|Assinar?{00ff}|",
+    "2824": "Nasci para o rock!{28fe}{02fe}|Falo sério.{030a}|Me contrata?{030a}{01fd}{00fd}{04ff}MICHAEL|Voz 500 mil|Assinar?{00ff}|",
+    "29c2": "Foi de repente.{28fe}{02fe}|Sei que é difícil|confiar em mim.{030a}|Mas eu não sei como|viver de música.{030a}|Preciso de ajuda.{28fe}{02fe}|Pode me contratar?{030a}{01fd}{00fd}{04ff}MICHAEL|Voz 500 mil|Assinar?{00ff}|",
+    "32ae": "Eu?{28fe}{02fe} Na sua banda?{28fe}{02fe}|Mesmo?{030a}{01fd}{00fd}{04ff}TANAKA|Bateria 200 mil|Assinar?{00ff}|"
   },
   "TW/B01": {
     "d1a": "Estou de mau humor.{28fe}{02fe}|Fora!{030a}{01fd}{00fd}{04ff}Insistir?{00ff}|",
@@ -235,22 +238,22 @@
     "1282": "Só sabe falar! Fora!|",
     "12be": "Valeu, amigo!{030a}{01fd}{00fd}{04ff}FLASH topou{00ff}|",
     "130c": "Não sabe nada!|",
-    "35f2": "D.MARSHALL|Bateria 500 mil|Assinar?{00ff}|",
     "3734": "D.MARSHALL topou{00ff}|",
-    "3bde": "SHERRY|Baixo 300 mil|Assinar?{00ff}|",
     "3cd4": "SHERRY topou{00ff}|",
-    "42c0": "CRYSTAL|Voz 300 mil|Assinar?{00ff}|",
-    "43c8": "CRYSTAL topou{00ff}|"
+    "43c8": "CRYSTAL topou{00ff}|",
+    "3514": "Engordei.{030a}|Mas já fui|baterista de rock!{030a}|Só quem já caiu sabe|tocar como eu.{28fe}{02fe}|Me contrata?{030a}{01fd}{00fd}{04ff}D.MARSHALL|Bateria 500 mil|Assinar?{00ff}|",
+    "3b82": "Eu?{28fe}{02fe} Sério?{28fe}{02fe}|Sou difícil.{030a}{01fd}{00fd}{04ff}SHERRY|Baixo 300 mil|Assinar?{00ff}|",
+    "4284": "Quer me agenciar?{030a}{01fd}{00fd}{04ff}CRYSTAL|Voz 300 mil|Assinar?{00ff}|"
   },
   "TW/B02": {
     "d0a": "Boas vindas!{030a}|Procura músicos|para a banda?{030a}|E as músicas?{28fe}{02fe}|Sem um repertório,|não dá para tocar.{030a}|Compositores vêm aqui.{28fe}{02fe}|Posso apresentar|alguém.|",
     "e48": "J. Pfeifer vem muito|aqui. Tem bastante|talento!|",
     "eba": "Judi é linda, não?{28fe}{02fe}|Sou fã dela!|",
     "f22": "Kyoko faz músicas|tão fofas! Será amor?|",
-    "32f2": "JUDI|Voz 200 mil|Assinar?{00ff}|",
     "33ec": "JUDI topou{00ff}|",
-    "5056": "JULIA|Bateria 300 mil|Assinar?{00ff}|",
-    "515c": "JULIA topou{00ff}|"
+    "515c": "JULIA topou{00ff}|",
+    "32a2": "Você?{28fe}{02fe} Depende|da oferta.{030a}{01fd}{00fd}{04ff}JUDI|Voz 200 mil|Assinar?{00ff}|",
+    "4fb8": "Eu na banda?{030a}|Ora!{28fe}{02fe} Era você que|queria baterista?{28fe}{02fe}|Dissesse logo!{030a}{01fd}{00fd}{04ff}JULIA|Bateria 300 mil|Assinar?{00ff}|"
   },
   "TW/B03": {
     "d0a": "Encomendo CDs que|não temos.|",
@@ -258,14 +261,14 @@
     "e66": "Que tal formar uma|banda só de mulheres?|",
     "182a": " Rock| Reggae|Jazz|",
     "2028": " Jazz| Rock|",
-    "1b06": "BOBBY|Guitarra 300 mil|Assinar?{00ff}|",
     "1b9c": "BOBBY topou{00ff}|",
-    "220a": "NAOMI|Guitarra 200 mil|Assinar?{00ff}|",
     "22e0": "NAOMI topou{00ff}|",
-    "2aac": "KENJI|Voz 100 mil|Assinar?{00ff}|",
     "2b7c": "KENJI topou{00ff}|",
-    "2fa8": "HIRO|Baixo 400 mil|Assinar?{00ff}|",
-    "3080": "HIRO topou{00ff}|"
+    "3080": "HIRO topou{00ff}|",
+    "1a36": "Você entende!{28fe}{02fe}|Jazz é o máximo!{030a}|E a guitarra, vai bem?{030a}|Se quiser trocar,|me chame.{28fe}{02fe} Vai gostar!{030a}{01fd}{00fd}{04ff}BOBBY|Guitarra 300 mil|Assinar?{00ff}|",
+    "2132": "Rock é o melhor!{030a}|Há quem toque melhor,|mas o que conta é|a energia.{030a}|Me aceita na guitarra?{030a}{01fd}{00fd}{04ff}NAOMI|Guitarra 200 mil|Assinar?{00ff}|",
+    "2a04": "Quer tocar comigo?{030a}|Ache a banda certa|e cobro pouco.{030a}{01fd}{00fd}{04ff}KENJI|Voz 100 mil|Assinar?{00ff}|",
+    "2f48": "Temos sintonia!{28fe}{02fe}|Vamos tocar?{030a}{01fd}{00fd}{04ff}HIRO|Baixo 400 mil|Assinar?{00ff}|"
   },
   "TW/B04": {
     "d0a": "Vendemos guitarras.|Há guitarristas aqui.|",
@@ -273,21 +276,21 @@
     "daa": "Axel se irrita fácil.|",
     "1d8e": " Guitarra| Baixo| Bateria|",
     "1e84": " Som pesado| Versátil| Rock|",
-    "18e4": "EDGE|Guitarra 400 mil|Assinar?{00ff}|",
     "19a6": "EDGE topou{00ff}|",
-    "202a": "STEVE|Guitarra 100 mil|Assinar?{00ff}|",
     "20ec": "STEVE topou{00ff}|",
-    "2574": "AXEL|Bateria 400 mil|Assinar?{00ff}|",
     "2656": "AXEL topou{00ff}|",
-    "2aac": "E.ROBINSON|Guitarra 500 mil|Assinar?{00ff}|",
-    "2b62": "E.ROBINSON topou{00ff}|"
+    "2b62": "E.ROBINSON topou{00ff}|",
+    "1884": "Claro!{030a}|Mas viver disso|dá trabalho.{030a}{01fd}{00fd}{04ff}EDGE|Guitarra 400 mil|Assinar?{00ff}|",
+    "1fcc": "Que tal eu?{030a}|Toco um rock incrível.{030a}{01fd}{00fd}{04ff}STEVE|Guitarra 100 mil|Assinar?{00ff}|",
+    "2510": "Me contrate!{030a}|Vou dar alma de rock|à sua banda!{030a}{01fd}{00fd}{04ff}AXEL|Bateria 400 mil|Assinar?{00ff}|",
+    "2a3c": "Gostei!{030a}|Se insiste,|aceito o trabalho.{030a}{01fd}{00fd}{04ff}E.ROBINSON|Guitarra 500 mil|Assinar?{00ff}|"
   },
   "TW/B05": {
     "d0a": "Se não combinam com|o seu som,{28fe}{02fe} troque|os músicos.|",
-    "1d3c": "B.BRUCE|Baixo 100 mil|Assinar?{00ff}|",
     "1de2": "B.BRUCE topou{00ff}|",
-    "3ed6": "C.JORDAN|Baixo 200 mil|Assinar?{00ff}|",
-    "418c": "C.JORDAN topou{00ff}|"
+    "418c": "C.JORDAN topou{00ff}|",
+    "1cf6": "Eu?{28fe}{02fe} Sério?{28fe}{02fe} Valeu!{030a}{01fd}{00fd}{04ff}B.BRUCE|Baixo 100 mil|Assinar?{00ff}|",
+    "3e32": "Ora!{28fe}{02fe} O melhor|baixista está aqui!{030a}|Deixe o ritmo comigo!{030a}{01fd}{00fd}{04ff}C.JORDAN|Baixo 200 mil|Assinar?{00ff}|"
   },
   "TW/B11": {
     "d08": "Quem são?{28fe}{02fe}|Aqui?{28fe}{02fe} Sério?|",
