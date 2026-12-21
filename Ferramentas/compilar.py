@@ -172,7 +172,7 @@ def aplicar(data,p,v):
  raw=frase(v)
  assert len(raw)<=q-p,(hex(p),v,len(raw)//2,(q-p)//2)
  assert controles(raw)==controles(data[p:q]),(hex(p),v)
- if raw.endswith(b'\x02\xfd') and (p in (0xdc0,0xd0a,0x2cd8,0x2f70) or data[q+2:q+10]==bytes.fromhex('00000505010402fd') or q-p-len(raw)<=20 or b'\x00\xff' in raw):
+ if raw.endswith(b'\x02\xfd') and (p in (0xdc0,0xd0a,0x2cd8,0x2f70) or (q+2 in (0x2faa,0x30ce,0x31ba,0x3904,0x3950,0x3b06,0x3f5e,0x3fee,0x41f4,0x2d78,0x4c8e,0x4f54,0x23dc,0x2868,0x29b8,0x2a0e,0x1ab0,0x1c8e,0x182a,0x2028,0x1d8e,0x1e84,0x15b6)) or data[q+2:q+10]==bytes.fromhex('00000505010402fd') or q-p-len(raw)<=20 or b'\x00\xff' in raw):
   raw=raw[:-2]+bytes(q-p-len(raw))+raw[-2:]
  data[p:q]=raw.ljust(q-p,b'\xff')
 
@@ -372,6 +372,21 @@ for path,ori,buf in edits[1:6]:
        v=row+(0 if len(lines)==1 else -6+j*11)
        ponto(x+u,y+v+round(m*u),15)
     if ch=='Ç':ponto(x+6*k-3*len(line)+2,y+2,15)
+# Notícias e legendas do encerramento de uma banda.
+textura('KAISAN_S')
+for o,x,y,ink,bg in [(0x5000,21,167,11,0),(0x14800,16,167,11,0),(0x24000,24,179,3,188),(0x34800,7,160,234,224)]:
+ texto(o,x,y,174,11,'A BANDA ACABOU EM SILÊNCIO',ink,bg)
+textura('KAISAN_M')
+for o,bg in [(0x32000,235),(0x42800,207),(0x53000,235)]:
+ texto(o,0,180,186,11,'FIM DA BANDA VIRA NOTÍCIA',0,bg)
+textura('KAISAN_L')
+# Manchete ampliada na capa da revista.
+for y in range(30):
+ for x in range(120):
+  col=(x-7)//3
+  j=(y-5)//3
+  aceso=0<=col<36 and col%6<5 and 0<=j<7 and abc['ACABOU'[col//6]][j]&(16>>(col%6))
+  buf[0x3220+(y+89)*256+18+x]=79 if aceso else 160
 with tmp.open('r+b') as g:
  for arquivo,b,novo in sorted(edits,key=lambda item: files[item[0]][0]):
   for i in range(0,len(b),2048):

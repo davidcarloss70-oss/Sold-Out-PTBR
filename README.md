@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.7 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.8 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,15 +24,25 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.7 | `b9d7015e1d96674c063d94cde8957666f7464502a89fb3fe7532b0ed5007585d` |
+| Prévia 0.8 | `40740d8b11f47d2e708672f7f8118c10451679377d536838756c6c431d20249b` |
 
 ## Conteúdo e limites
 
 A prévia traduz a abertura do menu, parte das fichas dos artistas, o teclado, as instruções iniciais, os comandos do escritório, o balanço e partes da cidade, do ranking e das opções. Inclui falas em lojas e no bar, propostas de contrato, custos de shows, avisos e saídas de integrantes. Há adaptações e abreviações devido ao limite das caixas. A fonte de diálogo recebeu ã, á, é, í, ó, ú, ç, ê, ô, â, à e õ.
 
-O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 745 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
+O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 1.368 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
 
 No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, conseguir um contrato sem simulação, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
+
+## Testes da prévia 0.8
+
+![Escolha de integrante](Testes/gr8.png) ![Loja de CDs](Testes/shop82.png)
+
+![Confirmação](Testes/stop8.png) ![Separação](Testes/end8.png)
+
+O verificador de falas comparou o catálogo com 610 conversas em TALK e 643 falas nos 20 arquivos TW da imagem compilada. A busca usa o marcador de início de fala do jogo japonês. Não cobre outros formatos, imagens ou todos os caminhos da campanha. O espaço disponível exigiu abreviações em nomes, títulos, termos musicais e falas.
+
+No PCSX ReARMed foram testados a contratação de Flash desde o início, a abordagem de Bobby, a seleção de integrantes, os preços do ensaio e os dois caminhos da confirmação de separação. As telas de separação têm legendas e manchete adaptadas. A cena de menor repercussão foi conferida no jogo. Ainda há elementos em inglês, como meeting e ATTENTION, e o vídeo de créditos é original. Restam testes de contexto, eventos e campanha completa.
 
 ## Testes da prévia 0.7
 
@@ -87,6 +97,7 @@ Com Python 3.11 ou posterior, coloque o original em `ROM/Sold Out (Japan).bin` e
 ```powershell
 python Ferramentas/compilar.py
 python Ferramentas/verificar.py
+python Ferramentas/conferir_falas.py
 ```
 
 A compilação gera o BIN e o CUE em Edicoes e o PPF em Patches. A verificação aplica os registros do patch em memória e compara o resultado com o disco compilado. O repositório não distribui a imagem do jogo.
