@@ -1,6 +1,7 @@
 import hashlib,struct
 from pathlib import Path
-r=Path(__file__).resolve().parents[1]
+import sys
+r=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
 b=(r/'Patches/Sold-Out-PTBR.ppf').read_bytes()
 assert b.startswith(b'PPF30') and not any(b[56:60])
 i=60

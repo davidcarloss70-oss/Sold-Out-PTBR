@@ -1,6 +1,7 @@
 from pathlib import Path
 import json, struct, re
-r=Path(__file__).resolve().parents[1]
+import sys
+r=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
 src=r/'ROM/Sold Out (Japan).bin'
 f=src.open('rb')
 def read(l,n):

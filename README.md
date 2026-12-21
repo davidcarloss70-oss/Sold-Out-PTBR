@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.8 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.9 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,7 +24,7 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.8 | `40740d8b11f47d2e708672f7f8118c10451679377d536838756c6c431d20249b` |
+| Prévia 0.9 | `d729e02824ecbac179179f7c719b369b77527656e957472807ef4a4bd68ab81c` |
 
 ## Conteúdo e limites
 
@@ -34,6 +34,24 @@ O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avalia�
 
 No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, conseguir um contrato sem simulação, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
 
+## Editor de tradução para Windows
+
+Extraia o projeto inteiro e abra **SoldOutTradutor.exe** na raiz. Mantenha as pastas Textos e Ferramentas ao lado do programa. Também é possível executar `python Ferramentas/editor.py` com Python 3.11 e Tkinter.
+
+1. Escolha uma seção ou use Ctrl+F. A busca ignora acentos.
+2. Edite o trecho. Enter cria uma linha. Preserve espaços e marcadores. Ctrl+Z desfaz a digitação.
+3. Salve com Ctrl+S. Cada alteração salva uma cópia do arquivo anterior em Backups. Para restaurar, feche o programa e copie o JSON desejado de volta para Textos.
+4. Coloque sua imagem original em `ROM/Sold Out (Japan).bin`. Feche o disco no emulador e clique em **Gerar e verificar BIN, CUE e PPF**. Isso substitui as saídas anteriores. Consulte `Edicoes/compilacao.txt` para ver o resultado.
+5. Abra `Edicoes/Sold-Out-PTBR.cue` desde o início para conferir as mudanças. Estados salvos podem conservar textos antigos.
+
+O editor cobre os 1.497 trechos em JSON. Os limites indicam espaço de armazenamento. Quebras, nomes variáveis e largura visual precisam de revisão no jogo. Gráficos e textos embutidos no código continuam em Ferramentas/compilar.py.
+
+## Revisão gráfica da prévia 0.9
+
+Ajustamos os cabeçalhos da interface e o bilhete de reunião. Conferimos a gestão e o aviso de encerramento no PCSX ReARMed, com dados de teste em memória para formar a banda. A verificação automática compara o PPF com o BIN gerado e confere 1.253 falas no disco.
+
+![Quadro de reunião](Testes/terminar9.png)
+
 ## Testes da prévia 0.8
 
 ![Escolha de integrante](Testes/gr8.png) ![Loja de CDs](Testes/shop82.png)
@@ -42,7 +60,7 @@ No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, 
 
 O verificador de falas comparou o catálogo com 610 conversas em TALK e 643 falas nos 20 arquivos TW da imagem compilada. A busca usa o marcador de início de fala do jogo japonês. Não cobre outros formatos, imagens ou todos os caminhos da campanha. O espaço disponível exigiu abreviações em nomes, títulos, termos musicais e falas.
 
-No PCSX ReARMed foram testados a contratação de Flash desde o início, a abordagem de Bobby, a seleção de integrantes, os preços do ensaio e os dois caminhos da confirmação de separação. As telas de separação têm legendas e manchete adaptadas. A cena de menor repercussão foi conferida no jogo. Ainda há elementos em inglês, como meeting e ATTENTION, e o vídeo de créditos é original. Restam testes de contexto, eventos e campanha completa.
+No PCSX ReARMed foram testados a contratação de Flash desde o início, a abordagem de Bobby, a seleção de integrantes, os preços do ensaio e os dois caminhos da confirmação de separação. As telas de separação têm legendas e manchete adaptadas. A cena de menor repercussão foi conferida no jogo. O vídeo de créditos permanece original. Restam testes de contexto, eventos e campanha completa.
 
 ## Testes da prévia 0.7
 

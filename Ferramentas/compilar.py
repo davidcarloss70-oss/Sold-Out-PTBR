@@ -1,6 +1,7 @@
 from pathlib import Path
 import json,struct,hashlib,shutil
-r=Path(__file__).resolve().parents[1]
+import sys
+r=Path(sys.executable).resolve().parent if getattr(sys,'frozen',False) else Path(__file__).resolve().parents[1]
 src=r/'ROM/Sold Out (Japan).bin'
 sha='867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1'
 if hashlib.file_digest(src.open('rb'),'sha256').hexdigest()!=sha:raise ValueError('Disco diferente de SLPS-00597')
@@ -269,6 +270,17 @@ for i,ch in enumerate('APERTE START'):
 edits.append((k,ori,buf))
 # Rótulos em texturas TIM. O desenho usa índices das paletas do jogo.
 abc.update({'W':[17,17,17,21,21,21,10],'H':[17,17,17,31,17,17,17],'J':[7,2,2,2,2,18,12],'Q':[14,17,17,17,21,18,13],'Y':[17,17,10,4,4,4,4],'Z':[31,1,2,4,8,16,31],'?':[14,17,1,2,4,0,4]})
+# Cabeçalhos compactos da interface, com o fundo original da faixa.
+mini=dict(zip('ABCDEGIJLMNORSTUVX',[
+ '25755','65656','34443','65556','74647','34553','72227','11152','44447',
+ '57755','57775','25552','65655','34216','72222','55557','55552','55255']))
+for x,y,w,label in [(63,176,29,'SISTEMA'),(123,176,50,'AVISO'),(181,176,36,'RECORDES'),
+                    (1,192,36,'LISTA'),(63,192,27,'CAIXA'),(123,192,26,'DATA'),(3,208,27,'AJUDA')]:
+ for j in range(6 if y==208 else 5):
+  for i in range(w):
+   k=i-(w-len(label)*4+1)//2
+   on=0<=k<4*len(label) and k%4<3 and int(mini[label[k//4]][min(j,4)])&(4>>(k%4))
+   tinta(x+i,y+j,1 if on else 5)
 def textura(nome):
  global buf
  k='/RC/G/'+nome+'.RC'
@@ -349,6 +361,16 @@ for i,legenda in enumerate(legendas):
   texto(o,min(xs)-1,min(ys)-1,max(xs)-min(xs)+3,12,legenda,0,150)
 # Bilhetes do mural, com a inclinação de cada papel.
 for path,ori,buf in edits[1:6]:
+ # Bilhete inclinado do escritório.
+ tile=0x8d000 if path.endswith('R01.RC') else 0x8c800
+ assert buf[tile+4]==9
+ inicio=tile+20+struct.unpack_from('<I',buf,tile+8)[0]
+ for i in range(61):
+  for j in range(15):
+   u=i-4
+   ink=0<=u<54 and u%8<5 and 2<=j<13 and abc['REUNIAO'[u//8]][(j-2)*7//11]&(16>>(u%8))
+   if (u-40,j) in [(0,1),(1,0),(2,0),(3,1),(4,0)]:ink=True
+   buf[inicio+256*(24+j-round((i-30)*.12))+15+i]=234 if ink else 1
  o=0x9d800 if path.endswith('R01.RC') else 0x9d000
  assert buf[o:o+8]==bytes.fromhex('1000000008000000')
  a=o+20+struct.unpack_from('<I',buf,o+8)[0]
