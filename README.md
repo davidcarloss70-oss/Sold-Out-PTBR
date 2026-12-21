@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.9 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.9.1 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,7 +24,7 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.9 | `d729e02824ecbac179179f7c719b369b77527656e957472807ef4a4bd68ab81c` |
+| Prévia 0.9.1 | `f0991a2f4ac1831c511e6171b998cd72c47db166fcba70d1273aa31cf79d4f22` |
 
 ## Conteúdo e limites
 
@@ -45,6 +45,10 @@ Extraia o projeto inteiro e abra **SoldOutTradutor.exe** na raiz. Mantenha as pa
 5. Abra `Edicoes/Sold-Out-PTBR.cue` desde o início para conferir as mudanças. Estados salvos podem conservar textos antigos.
 
 O editor cobre os 1.497 trechos em JSON. Os limites indicam espaço de armazenamento. Quebras, nomes variáveis e largura visual precisam de revisão no jogo. Gráficos e textos embutidos no código continuam em Ferramentas/compilar.py.
+
+## Cartão de memória • 0.9.1
+
+Traduzimos as colunas da lista de arquivos e as linhas de blocos livres, lotados ou com erro. Y 10k indica valores em dezenas de milhares de ienes. Os campos dinâmicos foram mantidos. A apresentação com cartão ainda precisa de confirmação no console.
 
 ## Revisão gráfica da prévia 0.9
 

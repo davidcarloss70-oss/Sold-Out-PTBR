@@ -202,6 +202,14 @@ total=0
 for i in range(1,21):
  k=f'TW/B{i:02}'
  falas.setdefault(k,{})
+# TSR 53. Campos de nomes e valores, cor e fim de linha ficam intactos.
+for inicio,fim,legenda in [(0x69c0,0x69f0,'  Agência  Jogador Y 10k'),
+                           (0x6a00,0x6a10,'  Livre '),
+                           (0x6a1a,0x6a26,'Lotado'),
+                           (0x6a30,0x6a42,'Erro Mem.')]:
+ raw=frase(legenda)
+ assert len(raw)==fim-inicio
+ novo[inicio:fim]=raw
 for p,v in [(0x6d76,'   Sem shows ainda'),(0x6d9c,'   Sem CDs ainda'),(0x6dc2,'   Nenhuma banda'),(0x6dec,'Sem planos')]:
  aplicar(novo,p,v)
 # Os bancos 11 e 71 repetem a mesma lista. Reaproveite as duas áreas
