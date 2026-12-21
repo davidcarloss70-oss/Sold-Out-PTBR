@@ -202,6 +202,43 @@ total=0
 for i in range(1,21):
  k=f'TW/B{i:02}'
  falas.setdefault(k,{})
+# Tutorial de shows. Preserva pausas, ícones, páginas e ponteiros.
+def instrumento(nome,lado):
+ return [nome+'|Segure '+lado+' e use %%%.~','Uma ação por botão.~',
+         '% Andar~|% Especial 1~|% Especial 2~',
+         'São três movimentos.|Anime a plateia!']
+aulas=[
+ ['Controle os músicos!~',
+  'Você controla~|voz, ~guitarra ~e baixo.~|A bateria toca sozinha.~',
+  'Segure a direção e use| % % % %.~',
+  'Voz  Cima %%%%~|Guitarra  Direita %%%~|Baixo  Esquerda %%%~',
+  'A ação depende do botão|e do músico.~',
+  'Teste vários músicos!~','Você também controla|os efeitos do palco.~',
+  'Use L1, L2, R1 e R2|para ativar os efeitos.~',
+  'Siga o ritmo e anime|a plateia!'],
+ ['Voz|Segure cima e use %%%%.~','Uma ação por botão.~',
+  '% Animar~|% Andar~','% Especial 1~|% Especial 2~',
+  'São quatro movimentos.|Anime a plateia!'],
+ instrumento('Guitarra','direita'),instrumento('Baixo','esquerda'),
+ ['Cada palco tem efeitos|diferentes.~','Use os botões|L1, L2, R1 e R2.~',
+  'Teste em várias casas!']]
+sep=bytes.fromhex('00fd01fd')
+for inicio,fim,paginas in zip([0x70c8,0x74b8,0x768e,0x7824,0x79ba],[0x74b6,0x768c,0x7822,0x79b8,0x7ab4],aulas):
+ partes=b[inicio:fim].split(sep)
+ assert len(partes)==len(paginas)+1
+ saida=[partes[0]]
+ for orig,pt in zip(partes[1:],paginas):
+  pausas=re.findall(rb'(?:.\xfe\x00\xfe)+',orig,re.S)
+  icones=re.findall(rb'\x03\xff.\x09\x00\xff',orig,re.S)
+  linha=bytearray()
+  for ch in pt:
+   linha.extend(pausas.pop(0) if ch=='~' else icones.pop(0) if ch=='%' else enc[ch])
+  assert not pausas and not icones
+  saida.append(bytes(linha))
+ raw=sep.join(saida)+bytes.fromhex('030a')
+ assert len(raw)<=fim-inicio,(inicio,len(raw),fim-inicio)
+ novo[inicio:fim]=raw.ljust(fim-inicio,b'\xff')
+
 # TSR 53. Campos de nomes e valores, cor e fim de linha ficam intactos.
 for inicio,fim,legenda in [(0x69c0,0x69f0,'  Agência  Jogador Y 10k'),
                            (0x6a00,0x6a10,'  Livre '),
