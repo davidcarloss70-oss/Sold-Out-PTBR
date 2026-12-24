@@ -279,7 +279,9 @@ for _,_,buf in edits[1:6]:
  struct.pack_into('<H',buf,0xde2,9)
  opcoes=frase(' Falar   Demitir')+b'\xff\xff'
  buf[0x17ec:0x17ec+len(opcoes)]=opcoes
+for p,v in falas.get('TSR',{}).items():aplicar(novo,int(p,16),v)
 for k,lista in falas.items():
+ if k=='TSR':continue
  if k.startswith('RM/'):
   for _,_,buf in edits[1:6]:
    for p,v in lista.items():aplicar(buf,int(p,16),v)
@@ -287,7 +289,6 @@ for k,lista in falas.items():
  path='/RC/G/'+k+'.RC'
  ori=get(path)
  assert ori[0]==7
- if k!='TW/B19':ori=ori[:2048+((int.from_bytes(ori[4:8],'little')+2047)//2048)*2048]
  buf=bytearray(ori)
  for p,v in lista.items():aplicar(buf,int(p,16),v)
  contrato=bytes.fromhex('0000041705170c04000602fd0000041705170b040005010402fdffff')

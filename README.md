@@ -1,6 +1,6 @@
 # Sold Out • PS1 em português brasileiro
 
-**Prévia 0.9.2 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
+**Prévia 0.9.3 para a edição japonesa SLPS-00597.** Tradução parcial de fãs de [davidcarloss70-oss](https://github.com/davidcarloss70-oss), com tradução, adaptação, programação e testes assistidos pelo ChatGPT/Codex.
 
 [Baixar o patch PPF3](https://github.com/davidcarloss70-oss/Sold-Out-PTBR/raw/refs/heads/main/Patches/Sold-Out-PTBR.ppf)
 
@@ -24,13 +24,13 @@ O teclado abre no alfabeto latino. Use Tipo para trocar de alfabeto e OK para co
 | Imagem | SHA-256 |
 |---|---|
 | Original | `867acdf6fbc1db8ac2b1612802d0af74889ab9ce7a19879f16af1fc802d490a1` |
-| Prévia 0.9.2 | `aff815b77fd9d9bad518ba77eaa1505511b44c3c15c4affe490b512b5f803c2e` |
+| Prévia 0.9.3 | `bd5510d8a1b11b52cb8f76e1907c9e33411655082842ab8306c555ae16768b38` |
 
 ## Conteúdo e limites
 
 A prévia traduz a abertura do menu, parte das fichas dos artistas, o teclado, as instruções iniciais, os comandos do escritório, o balanço e partes da cidade, do ranking e das opções. Inclui falas em lojas e no bar, propostas de contrato, custos de shows, avisos e saídas de integrantes. Há adaptações e abreviações devido ao limite das caixas. A fonte de diálogo recebeu ã, á, é, í, ó, ú, ç, ê, ô, â, à e õ.
 
-O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 1.368 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. Ainda há japonês em eventos, encontros, conversas entre músicos e mensagens de gestão, além de elementos gráficos em inglês. A leitura de alguns ideogramas e a revisão de contexto ainda são parciais.
+O catálogo tem 67 entradas de interface, 12 páginas introdutórias, 50 avaliações de músicas e 1.712 trechos adicionais. Algumas falas se repetem em mais de um cenário. A contagem não indica porcentagem de conclusão. A varredura dos arquivos de roteiro não encontra mais frases em japonês, fora as abas de hiragana e katakana do teclado, uma tela de depuração e fragmentos internos. A varredura lê só texto: imagens e vídeos podem conter japonês, há elementos gráficos em inglês e a revisão dentro do jogo é parcial.
 
 No PCSX ReARMed foram conferidos o início sem cartão, a escolha de vocalista, a digitação, as dicas, a cidade, compras, o ranking, o menu de opções e a passagem de semana. Na segunda semana foi possível contratar Flash no bar, conferir a lista da agência e falar com ele. M e S representam mês e semana, e k indica milhares de ienes. Ainda faltam partidas completas, salvar e carregar em cartão, testar os demais contratos, conseguir um contrato sem simulação, testar outras casas de show e verificar os finais. Use cópias dos seus saves. Para relatar erros, informe o local, o artista, a semana e a ação anterior. Uma captura ajuda.
 
@@ -44,7 +44,13 @@ Extraia o projeto inteiro e abra **SoldOutTradutor.exe** na raiz. Mantenha as pa
 4. Coloque sua imagem original em `ROM/Sold Out (Japan).bin`. Feche o disco no emulador e clique em **Gerar e verificar BIN, CUE e PPF**. Isso substitui as saídas anteriores. Consulte `Edicoes/compilacao.txt` para ver o resultado.
 5. Abra `Edicoes/Sold-Out-PTBR.cue` desde o início para conferir as mudanças. Estados salvos podem conservar textos antigos.
 
-O editor cobre os 1.497 trechos em JSON. Os limites indicam espaço de armazenamento. Quebras, nomes variáveis e largura visual precisam de revisão no jogo. Gráficos e textos embutidos no código continuam em Ferramentas/compilar.py.
+O editor cobre os 1.841 trechos em JSON. Os limites indicam espaço de armazenamento. Quebras, nomes variáveis e largura visual precisam de revisão no jogo. Gráficos e textos embutidos no código continuam em Ferramentas/compilar.py.
+
+## Falas restantes • 0.9.3
+
+Traduzimos as falas que ainda estavam em japonês: opiniões dos músicos no ensaio, demissões, bar, café, lojas, donos das casas de show, promotores, produtores, ensaio no estúdio, ajuda da mesa de som e nomes. Parte delas estava em cópias dos roteiros que o compilador não alcançava. As caixas são curtas, por isso há frases condensadas e nomes abreviados.
+
+No PCSX ReARMed foram vistas a introdução e as conversas no estúdio, café, loja de CDs, loja de instrumentos, decoração e galeria. A maior parte das falas novas depende de eventos da campanha e ainda não foi vista no jogo.
 
 ## Tutorial de shows • 0.9.2
 
